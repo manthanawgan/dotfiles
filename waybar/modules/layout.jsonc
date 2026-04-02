@@ -1,0 +1,22 @@
+{
+  "modules-left": [
+    "custom/omarchy",
+    "hyprland/workspaces",
+    "custom/cava",
+    "mpris"
+  ],
+  "modules-center": [
+    "clock",
+    "custom/updatespacman",
+    "custom/update",
+    "custom/privacy-dots"
+  ],
+  "modules-right": [
+    "group/tray-expander",
+    "temperature",
+    "network",
+    "custom/gpu",
+    "pulseaudio",
+    "battery"
+  ]
+}

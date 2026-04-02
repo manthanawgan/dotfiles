@@ -44,6 +44,14 @@
     "interval": 5,
     "return-type": "json",
     "tooltip": true
+  },
+  "custom/privacy-dots": {
+        "exec": "privacy-dots", // or if installed from AUR: "exec": "privacy-dots",
+        "return-type": "json",
+        "interval": 3,
+        "format": "{text}",
+        "tooltip": true,
+        "escape": false,
+        "markup": "pango"
   }
 }
-

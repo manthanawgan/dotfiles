@@ -36,11 +36,12 @@
     "tooltip-format-disconnected": "Disconnected",
     "interval": 3,
     "nospacing": 1,
-    "on-click": "ghostty --class=Impala -e impala",
+    "on-click": "omarchy-launch-wifi",
     "on-click-right": "nm-connection-editor"
   },
   "battery": {
     "format": "{capacity}% {icon}",
+    "on-click": "show_setup_menu",
     "format-discharging": "{icon}",
     "format-charging": "{icon}",
     "format-plugged": "{power}",
@@ -91,7 +92,7 @@
   "pulseaudio": {
     "format": "{volume}% {icon}",
     "format-muted": "󰝟 {volume}%",
-    "on-click": "ghostty --class=Wiremix -e wiremix",
+    "on-click": "omarchy-launch-audio",
     "on-click-right": "omarchy-launch-or-focus-tui wiremix",
     "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "tooltip-format": "{volume}% | {format_source}",
@@ -193,3 +194,13 @@
   }
 }
 
+
+show_setup_power_menu() {
+  profile=$(menu "Power Profile" "$(omarchy-powerprofiles-list)" "" "$(powerprofilesctl get)")
+
+  if [[ $profile == "CNCLD" || -z $profile ]]; then
+    back_to show_setup_menu
+  else
+    powerprofilesctl set "$profile"
+  fi
+}
